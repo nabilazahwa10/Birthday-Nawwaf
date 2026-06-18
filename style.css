@@ -1,0 +1,562 @@
+/* ============================================
+   RESET & BASE
+============================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --black: #0a1f1c;
+  --black-soft: #0f2b27;
+  --tosca: #14b8a6;
+  --tosca-soft: #5eead4;
+  --tosca-bright: #2dd4bf;
+  --tosca-dark: #0f766e;
+  --cream: #f3efe6;
+  --cream-dim: #d8d2c2;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(160deg, #0a3530 0%, #0f2b27 45%, #0a1f1c 100%);
+  color: var(--cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ============================================
+   PAGE SYSTEM (tiap section = 1 "slide")
+============================================ */
+.page {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  position: relative;
+  background: radial-gradient(circle at 30% 20%, #114f47 0%, var(--black) 75%);
+}
+
+.page.active {
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   TYPOGRAPHY
+============================================ */
+.script-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 38px;
+  color: var(--tosca-soft);
+  text-align: center;
+  line-height: 1.25;
+  margin-bottom: 24px;
+  text-shadow: 0 0 20px rgba(45, 212, 191, 0.25);
+}
+
+.script-title.big {
+  font-size: 48px;
+}
+
+.serif-name {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 24px;
+  color: var(--cream);
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--tosca);
+  text-align: center;
+  margin-bottom: 12px;
+  opacity: 0.85;
+}
+
+.body-text {
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--cream-dim);
+  max-width: 480px;
+}
+
+.body-text.center {
+  text-align: center;
+  margin: 0 auto;
+}
+
+/* ============================================
+   LANDING PAGE
+============================================ */
+.landing-content {
+  text-align: center;
+  max-width: 480px;
+}
+
+.landing-eyebrow {
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--tosca);
+  margin-bottom: 18px;
+  opacity: 0.8;
+}
+
+.landing-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 42px;
+  color: var(--cream);
+  line-height: 1.3;
+  margin-bottom: 24px;
+}
+
+.landing-divider {
+  width: 60px;
+  height: 1px;
+  background: var(--tosca);
+  margin: 0 auto 24px;
+  opacity: 0.5;
+}
+
+.landing-sub {
+  font-size: 14px;
+  color: var(--cream-dim);
+  margin-bottom: 32px;
+  letter-spacing: 1px;
+}
+
+/* ============================================
+   BUTTONS
+============================================ */
+.btn-primary {
+  background: transparent;
+  border: 1.5px solid var(--tosca);
+  color: var(--tosca-soft);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  padding: 14px 36px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-primary:hover {
+  background: var(--tosca);
+  color: var(--black);
+  box-shadow: 0 0 24px rgba(45, 212, 191, 0.4);
+  transform: translateY(-2px);
+}
+
+.nav-next {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: rgba(45, 212, 191, 0.1);
+  border: 1px solid var(--tosca);
+  color: var(--tosca-soft);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 10px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 50;
+}
+
+.nav-next:hover {
+  background: var(--tosca);
+  color: var(--black);
+}
+
+/* ============================================
+   PASSWORD PAGE
+============================================ */
+.password-card {
+  background: linear-gradient(160deg, #133d37 0%, var(--black-soft) 100%);
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  border-radius: 28px;
+  padding: 40px 32px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.mascot {
+  font-size: 56px;
+  display: block;
+  margin-bottom: 14px;
+  animation: bounce 2.2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.password-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 20px;
+  color: var(--tosca-soft);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.password-clue {
+  font-size: 13px;
+  color: var(--cream-dim);
+  margin-bottom: 24px;
+  opacity: 0.75;
+}
+
+.dots-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid var(--tosca);
+  opacity: 0.5;
+  transition: all 0.2s;
+}
+
+.dot.filled {
+  background: var(--tosca);
+  opacity: 1;
+}
+
+.numpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.num-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(45, 212, 191, 0.2);
+  border-radius: 14px;
+  padding: 16px 0;
+  font-family: 'Nunito', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--cream);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.num-btn:hover {
+  background: rgba(45, 212, 191, 0.12);
+  border-color: var(--tosca);
+}
+
+.num-btn:active {
+  transform: scale(0.96);
+}
+
+.num-btn.del {
+  font-size: 16px;
+  color: var(--tosca-soft);
+}
+
+.error-msg {
+  color: #f87171;
+  font-size: 13px;
+  margin-top: 14px;
+  font-weight: 600;
+  min-height: 18px;
+}
+
+/* ============================================
+   SLIDE CONTENT WRAPPER
+============================================ */
+.slide-content {
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.center-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.age-badge {
+  display: inline-block;
+  border: 1px solid var(--tosca);
+  color: var(--tosca-soft);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 6px 18px;
+  border-radius: 20px;
+  margin: 10px 0 20px;
+}
+
+.confetti-emoji {
+  font-size: 44px;
+  margin-bottom: 8px;
+}
+
+/* ============================================
+   POLAROID PHOTOS
+============================================ */
+.photo-pair {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 28px 0;
+  flex-wrap: wrap;
+}
+
+.photo-strip {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 28px 0;
+  flex-wrap: wrap;
+}
+
+.polaroid {
+  background: #fafaf8;
+  padding: 12px 12px 24px;
+  border-radius: 4px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.3s ease;
+}
+
+.polaroid.small {
+  padding: 8px 8px 18px;
+}
+
+.polaroid.tilt-left {
+  transform: rotate(-6deg);
+}
+
+.polaroid.tilt-right {
+  transform: rotate(6deg);
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.polaroid-photo {
+  width: 180px;
+  height: 180px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 2px;
+}
+
+.polaroid.small .polaroid-photo {
+  width: 130px;
+  height: 130px;
+}
+
+/* placeholder kosong sebelum foto asli dimasukin */
+.ph-empty {
+  background: linear-gradient(135deg, var(--black-soft), #1a2827);
+  border: 1.5px dashed var(--tosca-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ph-empty::after {
+  content: "📷 foto kamu";
+  font-size: 12px;
+  color: var(--tosca-soft);
+  opacity: 0.6;
+  text-align: center;
+}
+
+/* ============================================
+   POLAROID FRAME (halaman wish & final)
+   — FIX: tambah background-size, background-position,
+     dan reset background-color saat foto sudah load
+============================================ */
+.polaroid-frame {
+  padding: 14px 14px 28px;
+  border-radius: 4px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  width: 220px;
+  height: 260px;
+  margin: 0 auto;
+  background-color: #fafaf8;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* saat foto sudah berhasil di-load (ph-empty dihapus oleh JS),
+   hilangkan warna putih supaya foto kelihatan */
+.polaroid-frame:not(.ph-empty) {
+  background-color: transparent;
+}
+
+.polaroid-frame.ph-empty::after {
+  content: "📷 foto kamu";
+}
+
+.final-photo {
+  margin: 20px auto;
+}
+
+/* ============================================
+   REASONS LIST
+============================================ */
+.reasons-list {
+  list-style: none;
+  counter-reset: reason-counter;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reasons-list li {
+  counter-increment: reason-counter;
+  position: relative;
+  padding-left: 38px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--cream-dim);
+}
+
+.reasons-list li::before {
+  content: counter(reason-counter);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--tosca);
+  color: var(--tosca-soft);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================
+   SPLIT LAYOUT (wish page)
+============================================ */
+.split-layout {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  max-width: 700px;
+}
+
+.split-text {
+  flex: 1;
+  min-width: 260px;
+}
+
+.split-photo {
+  flex: 0 0 auto;
+}
+
+/* ============================================
+   LETTER PAPER
+============================================ */
+.letter-paper {
+  background: linear-gradient(160deg, #133d37 0%, var(--black-soft) 100%);
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  border-radius: 16px;
+  padding: 32px 28px;
+  position: relative;
+}
+
+.letter-paper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--tosca);
+  border-radius: 16px 0 0 16px;
+}
+
+.letter-text {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--cream-dim);
+}
+
+.letter-sign {
+  font-family: 'Dancing Script', cursive;
+  font-size: 22px;
+  color: var(--tosca-soft);
+  text-align: right;
+  margin-top: 20px;
+}
+
+/* ============================================
+   FLOATING HEARTS / SPARKLES BACKGROUND
+============================================ */
+.floating-hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  animation: float-up linear infinite;
+  opacity: 0;
+  font-size: 18px;
+}
+
+@keyframes float-up {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0.7; }
+  100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+@media (max-width: 600px) {
+  .script-title { font-size: 28px; }
+  .script-title.big { font-size: 34px; }
+  .landing-title { font-size: 32px; }
+  .split-layout { flex-direction: column; text-align: center; }
+  .polaroid-photo { width: 130px; height: 130px; }
+  .nav-next { bottom: 16px; right: 16px; font-size: 12px; padding: 8px 16px; }
+}

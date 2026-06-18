@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 20th Birthday, Muhammad Nawwaf Arib Purba 🎂</title>
+
+  <!-- Font dari Google Fonts: cursive buat judul, serif buat isi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ====== FLOATING DECORATIONS (selalu ada di background) ====== -->
+  <div class="floating-hearts" id="hearts-container"></div>
+
+  <!-- ====== PAGE 0: LANDING PAGE ====== -->
+  <section class="page active" id="page-landing">
+    <div class="landing-content">
+      <p class="landing-eyebrow">a little something for you</p>
+      <h1 class="landing-title">a gift,<br>just for you</h1>
+      <div class="landing-divider"></div>
+      <p class="landing-sub">click below to open it ✦</p>
+      <button class="btn-primary" onclick="goToPage('page-password')">click here</button>
+    </div>
+  </section>
+
+  <!-- ====== PAGE 1: PASSWORD PAGE ====== -->
+  <section class="page" id="page-password">
+    <div class="password-card">
+      <span class="mascot">🐻</span>
+      <h2 class="password-title">Allow Sayangku Cintaku, tebak dulu<br>passwordnya yaa~</h2>
+      <p class="password-clue">clue : tanggal lahir Abang hhi 🎂</p>
+
+      <div class="dots-row" id="dots-row">
+        <div class="dot" id="d0"></div>
+        <div class="dot" id="d1"></div>
+        <div class="dot" id="d2"></div>
+        <div class="dot" id="d3"></div>
+        <div class="dot" id="d4"></div>
+        <div class="dot" id="d5"></div>
+      </div>
+
+      <div class="numpad">
+        <button class="num-btn" onclick="pressNum('1')">1</button>
+        <button class="num-btn" onclick="pressNum('2')">2</button>
+        <button class="num-btn" onclick="pressNum('3')">3</button>
+        <button class="num-btn" onclick="pressNum('4')">4</button>
+        <button class="num-btn" onclick="pressNum('5')">5</button>
+        <button class="num-btn" onclick="pressNum('6')">6</button>
+        <button class="num-btn" onclick="pressNum('7')">7</button>
+        <button class="num-btn" onclick="pressNum('8')">8</button>
+        <button class="num-btn" onclick="pressNum('9')">9</button>
+        <button class="num-btn" onclick="pressNum('0')">0</button>
+        <button class="num-btn del" onclick="deleteLast()">⌫</button>
+      </div>
+      <p class="error-msg" id="error-msg">&nbsp;</p>
+    </div>
+  </section>
+
+  <!-- ====== PAGE 2: HAPPY BIRTHDAY INTRO ====== -->
+  <section class="page" id="page-1">
+    <div class="slide-content center-content">
+      <p class="eyebrow">it's finally here</p>
+      <h1 class="script-title big">Happy Birthday</h1>
+      <h2 class="serif-name">Muhammad Nawwaf Arib Purba</h2>
+      <div class="age-badge">Tepat di Tanggal 19-06-2026 Abang Berusia 20 tahun hari ini ✦</div>
+      <p class="body-text">satu hari spesial, satu orang spesial.<br>scroll pelan-pelan ya, ini buat abang.</p>
+    </div>
+    <button class="nav-next" onclick="goToPage('page-2')">lanjut →</button>
+  </section>
+
+  <!-- ====== PAGE 3: THE REASONS WHY I FELL FOR YOU ====== -->
+  <section class="page" id="page-2">
+    <div class="slide-content">
+      <h2 class="script-title">the reasons<br>why i fell for you</h2>
+
+      <div class="photo-pair">
+        <div class="polaroid tilt-left">
+          <div class="polaroid-photo ph-empty" data-photo="photos/reason1.jpeg"></div>
+        </div>
+        <div class="polaroid tilt-right">
+          <div class="polaroid-photo ph-empty" data-photo="photos/reason2.jpeg"></div>
+        </div>
+      </div>
+
+      <ol class="reasons-list">
+        <li>abang selalu ada di samping adek, kapan pun dan di mana pun 🤍.</li>
+        <li>abang tau caranya nenangin adek, apapun masalahnya 🤍.</li>
+        <li>abang orang paling gemesin yang pernah adek temui hhi my love 🤍.</li>
+        <li>abang selamat meranjak 20 tahun ya,adek sayangg kalii sama abang 🤍.</li>
+      </ol>
+    </div>
+    <button class="nav-next" onclick="goToPage('page-3')">lanjut →</button>
+  </section>
+
+  <!-- ====== PAGE 4: MY FAVORITE PHOTOS OF YOU ====== -->
+  <section class="page" id="page-3">
+    <div class="slide-content">
+      <h2 class="script-title">my favorite<br>photos of you!</h2>
+
+      <div class="photo-strip">
+        <div class="polaroid tilt-left small">
+          <div class="polaroid-photo ph-empty" data-photo="photos/fav1.jpeg"></div>
+        </div>
+        <div class="polaroid small">
+          <div class="polaroid-photo ph-empty" data-photo="photos/fav2.jpeg"></div>
+        </div>
+        <div class="polaroid tilt-right small">
+          <div class="polaroid-photo ph-empty" data-photo="photos/fav3.jpeg"></div>
+        </div>
+      </div>
+      <p class="body-text center">Foto ini yang adek tanya "Kirim foto abang yang paling keren menurut abang hhi".</p>
+    </div>
+    <button class="nav-next" onclick="goToPage('page-4')">lanjut →</button>
+  </section>
+
+  <!-- ====== PAGE 5: MY WISH FOR YOU ====== -->
+  <section class="page" id="page-4">
+    <div class="slide-content split-layout">
+      <div class="split-text">
+        <h2 class="script-title">my wish for you</h2>
+        <p class="body-text">
+          my wish buat abang sayangku : semoga di umur abang yang naik tingkat di kepala dua ni hehe 20 tahun
+          semoga sayang di beri kesehatan selalu oleh allah swt ya abangg aamiin,
+          di beri umur yang panjang , semoga sayangg menjadi pribadi yang rendah hati 
+          semoga allah terus lindungi abangg di mana pun abang berada aamiin,
+          semoga sayang diberi kan kelancaran rezeki yang melimpah aamiin,
+          semoga hati abang selalu tenang, semoga allah berikan kelancaran abang dari perkuliahan sampai tujuan abang wisuda ya aamiin.
+          semoga pikiran sayang nggak terlalu banyak beban. semoga tiap hari ada
+          hal kecil yang bikin abang senyum. kalo abang lagi capek, semoga abang selalu
+          ada kekuatan buat lanjut. dan semoga kasih sayang yang abang rasain
+          nggak pernah pudar apalagi dari adek kan abang kan hehehehe.
+          adek cuma mau kamu bener-bener happy, soalnya liat sayang happy
+          itu uda kebahagiaan untuk adek.
+          Selamat Ulang Tahun Ya Sayangkuu Cintakuu 
+          Happy 20th I Lovee Youuu sayangkuu Cintakuu
+          Semogaa nanti abang sukaa yaa sama yang adek kasii
+          Soon Yaaa!!!!!
+        </p>
+      </div>
+      <div class="split-photo">
+        <div class="polaroid-frame ph-empty" data-photo="photos/final.jpeg"></div>
+      </div>
+    </div>
+    <button class="nav-next" onclick="goToPage('page-5')">lanjut →</button>
+  </section>
+
+  <!-- ====== PAGE 6: LETTER FOR YOU ====== -->
+  <section class="page" id="page-5">
+    <div class="slide-content">
+      <h2 class="script-title">letter for youuuu</h2>
+      <div class="letter-paper">
+        <p class="letter-text">
+          selamat ulang tahun untuk seseorang yang paling adek sayang di dunia ini.
+          adek bener-bener bersyukur karena punya abang, atas kasih sayang abang,
+          kebaikan abang, kesabaran abang, dan cara abang yang selalu bisa bikin semuanya
+          terasa lebih ringan cuma dengan hadir aja.
+          <br><br>
+          abang pantas dapetin semua hal baik di dunia ini, bahkan lebih dari itu.
+          makasih ya udah selalu ada buat adek, udah dengerin semua cerita adek, uda selalu ngertiin adek,
+          walaupun sebelumnya banyak rintangan duh adek ngetik ini sambil sedih campur bahagiaa
+          semoga abang suka ya adek kasi gini, semoga abangg bacaa yaaa semua nyaaa
+          intinya, terima kasih untuk selalu ada ya, sayangkuu.
+        </p>
+        <p class="letter-sign">with love, Nabila Zahwa Ramadhani ♡</p>
+      </div>
+    </div>
+    <button class="nav-next" onclick="goToPage('page-6')">lanjut →</button>
+  </section>
+
+  <!-- ====== PAGE 7: IT'S YOUR SPECIAL DAY ====== -->
+  <section class="page" id="page-6">
+    <div class="slide-content center-content">
+      <p class="eyebrow">calendar says</p>
+      <h1 class="script-title big">it's your<br>speciallll dayy</h1>
+      <p class="body-text">19 juni, hari paling spesial tahun ini untuk abang sayangkuu.</p>
+    </div>
+    <button class="nav-next" onclick="goToPage('page-7')">lanjut →</button>
+  </section>
+
+  <!-- ====== PAGE 8: FINAL / PENUTUP ====== -->
+  <section class="page" id="page-7">
+    <div class="slide-content center-content">
+      <span class="confetti-emoji">🎂</span>
+      <h1 class="script-title big">happy birthday<br>to my beloved boyfie!</h1>
+
+      <div class="polaroid-frame final-photo ph-empty" data-photo="photos/ft berdua.jpeg"></div>
+
+      <p class="body-text">Terimaa kasih ya abangg uda harir dalam hidup adek.<br>selamat ulang tahun, sayangkuuu cintakuuu. i love you Sayangkuu Cintakuu! 🤍</p>
+      <button class="btn-primary" onclick="celebrate()">tap for a surprise 🎉</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
